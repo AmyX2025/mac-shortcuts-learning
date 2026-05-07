@@ -1,0 +1,1459 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8" />
+<title>Mac 快捷键学习</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg:        #FAF6F0;
+    --bg-tint:   #F3ECE0;
+    --card:      #FFFFFF;
+    --card-soft: #FBF8F3;
+    --line:      #ECE3D4;
+    --line-strong:#D9CDB8;
+    --ink:       #2A2724;
+    --ink-2:     #5A5450;
+    --ink-3:     #8A827B;
+
+    --c-common:  #F26B5E;
+    --c-text:    #E8A53A;
+    --c-window:  #2FA98E;
+    --c-system:  #4A7BD8;
+    --c-gesture: #B266C4;
+
+    --c-common-soft:  #FDE6E2;
+    --c-text-soft:    #FAEED5;
+    --c-window-soft:  #D7F0E8;
+    --c-system-soft:  #DEE8FA;
+    --c-gesture-soft: #F1DCF6;
+
+    --learned:      #2E9E5F;
+    --learned-soft: #D7EEDD;
+
+    --key-face:     #FFFFFF;
+    --key-edge:     #D9CDB8;
+    --key-ink:      #2A2724;
+    --key-shadow-1: rgba(60,45,25,0.08);
+    --key-shadow-2: rgba(60,45,25,0.14);
+  }
+
+  *,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { min-height: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', 'Noto Sans SC', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "ss01","cv11";
+  }
+
+  .page {
+    max-width: 1060px;
+    margin: 0 auto;
+    padding: 40px 32px 96px;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 40px;
+    align-items: center;
+    padding: 44px 52px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 28px;
+    box-shadow: 0 1px 0 rgba(60,45,25,.03), 0 12px 32px -16px rgba(60,45,25,.08);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    width: 320px; height: 320px;
+    right: -80px; top: -120px;
+    background: radial-gradient(circle at 30% 30%, #FDE6E2 0%, #FAEED5 55%, transparent 70%);
+    filter: blur(2px);
+    opacity: .7;
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--c-common);
+    background: var(--c-common-soft);
+    padding: 6px 12px;
+    border-radius: 999px;
+  }
+  .hero-eyebrow .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--c-common);
+  }
+  .hero h1 {
+    margin: 16px 0 12px;
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.1;
+    font-weight: 800;
+    letter-spacing: -.025em;
+  }
+  .hero h1 .accent {
+    color: var(--c-system);
+    position: relative;
+    display: inline;
+  }
+  .hero h1 .accent::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 4px; height: 10px;
+    background: var(--c-text-soft);
+    border-radius: 4px;
+    z-index: -1;
+  }
+  .hero p {
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--ink-2);
+    max-width: 480px;
+  }
+  .hero-meta {
+    margin-top: 24px;
+    display: flex;
+    gap: 24px;
+    align-items: center;
+  }
+  .hero-meta .stat { display: flex; flex-direction: column; }
+  .hero-meta .stat b {
+    font-size: 22px;
+    font-weight: 700;
+    font-feature-settings: "tnum";
+  }
+  .hero-meta .stat span { font-size: 12px; color: var(--ink-3); margin-top: 1px; }
+  .hero-meta .divider { width: 1px; height: 28px; background: var(--line); }
+
+  .ring-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; flex-shrink: 0; }
+  .ring { width: 160px; height: 160px; position: relative; }
+  .ring svg { transform: rotate(-90deg); display: block; }
+  .ring .track { stroke: var(--line); }
+  .ring .fill {
+    stroke: var(--c-window);
+    stroke-linecap: round;
+    transition: stroke-dashoffset 600ms cubic-bezier(.22,1,.36,1);
+  }
+  .ring-label {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+  }
+  .ring-label .pct {
+    font-size: 34px; font-weight: 800;
+    letter-spacing: -.02em;
+    font-feature-settings: "tnum";
+  }
+  .ring-label .pct sup {
+    font-size: 16px; font-weight: 600;
+    color: var(--ink-3); margin-left: 1px; top: -.5em;
+  }
+  .ring-label .lbl {
+    font-size: 11px; color: var(--ink-3);
+    letter-spacing: .04em; text-transform: uppercase; font-weight: 600;
+  }
+  .ring-caption { font-size: 13px; color: var(--ink-2); font-weight: 500; }
+
+  /* ─── TABS ─── */
+  .tabs-sticky {
+    position: sticky; top: 12px; z-index: 10;
+    margin-top: 24px;
+  }
+  .tabs {
+    display: flex;
+    gap: 4px;
+    padding: 6px;
+    background: rgba(255,255,255,.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: 0 1px 0 rgba(60,45,25,.03), 0 6px 20px -10px rgba(60,45,25,.12);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 11px 12px;
+    border-radius: 12px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ink-2);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    transition: background 120ms, color 120ms;
+    font-family: inherit;
+    white-space: nowrap;
+  }
+  .tab:hover { background: var(--bg-tint); color: var(--ink); }
+  .tab .swatch {
+    width: 8px; height: 8px; border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .tab .count {
+    font-size: 11px; color: var(--ink-3);
+    font-weight: 500; font-feature-settings: "tnum";
+  }
+  .tab.active { background: var(--ink); color: #fff; }
+  .tab.active .count { color: rgba(255,255,255,.55); }
+  .tab[data-cat="all"]     .swatch { background: var(--ink); }
+  .tab[data-cat="common"]  .swatch { background: var(--c-common); }
+  .tab[data-cat="text"]    .swatch { background: var(--c-text); }
+  .tab[data-cat="window"]  .swatch { background: var(--c-window); }
+  .tab[data-cat="system"]  .swatch { background: var(--c-system); }
+  .tab[data-cat="gesture"] .swatch { background: var(--c-gesture); }
+
+  /* ─── LIST ─── */
+  .list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin: 28px 4px 14px;
+  }
+  .list-header h2 {
+    font-size: 20px; font-weight: 700; letter-spacing: -.01em;
+  }
+  .list-header .meta { font-size: 13px; color: var(--ink-3); font-feature-settings: "tnum"; }
+
+  .list { display: flex; flex-direction: column; gap: 10px; }
+
+  /* ─── CARD ─── */
+  .card {
+    display: grid;
+    grid-template-columns: 260px 1fr auto;
+    align-items: center;
+    gap: 24px;
+    padding: 20px 24px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: 0 1px 0 rgba(60,45,25,.03);
+    position: relative;
+    transition: transform 160ms ease, box-shadow 160ms ease;
+    cursor: default;
+  }
+  .card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 1px 0 rgba(60,45,25,.03), 0 14px 28px -18px rgba(60,45,25,.18);
+  }
+  .card::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 14px; bottom: 14px;
+    width: 4px;
+    border-radius: 0 4px 4px 0;
+    background: var(--cat, var(--c-common));
+  }
+  .card[data-cat="common"]  { --cat: var(--c-common);  --cat-soft: var(--c-common-soft); }
+  .card[data-cat="text"]    { --cat: var(--c-text);    --cat-soft: var(--c-text-soft); }
+  .card[data-cat="window"]  { --cat: var(--c-window);  --cat-soft: var(--c-window-soft); }
+  .card[data-cat="system"]  { --cat: var(--c-system);  --cat-soft: var(--c-system-soft); }
+  .card[data-cat="gesture"] { --cat: var(--c-gesture); --cat-soft: var(--c-gesture-soft); }
+  .card.learned { background: var(--card-soft); }
+  .card.learned .body h3 { color: var(--ink-2); }
+
+  /* keys */
+  .keys { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+  .key {
+    --h: 40px;
+    min-width: var(--h); height: var(--h); padding: 0 11px;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--key-face);
+    border: 1px solid var(--line-strong);
+    border-bottom-width: 3px;
+    border-radius: 10px;
+    color: var(--key-ink);
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 14px; font-weight: 600;
+    letter-spacing: -.01em;
+    box-shadow: inset 0 1px 0 #ffffff, 0 1px 0 var(--key-shadow-1), 0 2px 0 var(--key-shadow-2);
+    line-height: 1;
+  }
+  .key .sym {
+    font-family: -apple-system,'SF Pro Text',sans-serif;
+    font-size: 16px; font-weight: 600;
+  }
+  .plus { color: var(--ink-3); font-weight: 600; font-size: 12px; margin: 0 1px; }
+
+  /* gesture icons */
+  .gesture-icon {
+    width: 60px; height: 60px;
+    border-radius: 14px;
+    background: var(--bg-tint);
+    border: 1px solid var(--line);
+    display: inline-flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    box-shadow: inset 0 1px 0 #fff, 0 1px 0 var(--key-shadow-1);
+  }
+  .gesture-icon svg { display: block; }
+  .gesture-icon .finger { fill: var(--c-gesture); }
+  .gesture-icon .track  { stroke: var(--c-gesture); stroke-width: 1.4; stroke-dasharray: 2 2; fill: none; opacity: .55; }
+  .gesture-icon .arrow  { fill: var(--c-gesture); }
+  .gesture-label {
+    margin-left: 12px;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 11px; font-weight: 600;
+    color: var(--c-gesture);
+    background: var(--c-gesture-soft);
+    padding: 5px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .gesture-wrap { display: flex; align-items: center; }
+
+  /* body */
+  .body h3 { margin: 0 0 5px; font-size: 16px; font-weight: 700; letter-spacing: -.01em; }
+  .body p { margin: 0; font-size: 13px; line-height: 1.55; color: var(--ink-2); }
+  .tag {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 10.5px; font-weight: 700; letter-spacing: .06em;
+    text-transform: uppercase;
+    padding: 3px 8px; border-radius: 6px;
+    background: var(--cat-soft); color: var(--cat);
+    margin-bottom: 8px;
+  }
+  .tag .tag-dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+
+  /* card actions */
+  .card-actions { display: flex; align-items: center; gap: 8px; }
+  .btn-useful {
+    flex-shrink: 0;
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 34px; height: 34px;
+    border: 1.5px solid var(--line-strong);
+    background: var(--card); color: var(--ink-3);
+    border-radius: 50%;
+    font-size: 15px; line-height: 1;
+    cursor: pointer; transition: all 140ms;
+    font-family: inherit;
+  }
+  .btn-useful:hover:not(.is-useful) {
+    border-color: var(--c-text); color: var(--c-text); background: var(--c-text-soft);
+  }
+  .btn-useful.is-useful {
+    background: var(--c-text); color: #fff; border-color: var(--c-text);
+  }
+
+  /* btn-learn */
+  .btn-learn {
+    flex-shrink: 0;
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    height: 38px; min-width: 116px; padding: 0 16px;
+    border: 1.5px solid var(--line-strong);
+    background: var(--card); color: var(--ink);
+    border-radius: 999px;
+    font-size: 13px; font-weight: 600;
+    cursor: pointer; transition: all 140ms;
+    font-family: inherit; white-space: nowrap;
+  }
+  .btn-learn:hover:not(.is-learned) {
+    border-color: var(--learned);
+    color: var(--learned);
+    background: var(--learned-soft);
+  }
+  .btn-learn .check {
+    width: 15px; height: 15px; border-radius: 50%;
+    border: 1.5px solid var(--ink-3);
+    display: inline-flex; align-items: center; justify-content: center;
+    transition: all 140ms; flex-shrink: 0;
+  }
+  .btn-learn:hover:not(.is-learned) .check { border-color: var(--learned); }
+  .btn-learn.is-learned {
+    background: var(--learned); color: #fff; border-color: var(--learned);
+  }
+  .btn-learn.is-learned .check {
+    border-color: #fff; background: #fff; color: var(--learned);
+  }
+  .btn-learn.is-learned .check::after { content: "✓"; font-size: 10px; font-weight: 800; }
+  @keyframes pop {
+    0%   { transform: scale(1); }
+    40%  { transform: scale(1.1); }
+    100% { transform: scale(1); }
+  }
+  .btn-learn.just-learned { animation: pop 360ms cubic-bezier(.34,1.56,.64,1); }
+
+  /* empty */
+  .empty {
+    text-align: center; padding: 64px 32px; color: var(--ink-3);
+    background: var(--card); border: 1px dashed var(--line-strong); border-radius: 18px;
+  }
+  .empty .big { font-size: 32px; margin-bottom: 8px; }
+  .empty h3 { margin: 0 0 4px; font-size: 16px; color: var(--ink); }
+  .empty p { margin: 0; font-size: 13px; }
+
+  /* footer */
+  .footer-reset { margin-top: 32px; text-align: center; font-size: 13px; color: var(--ink-3); }
+  .footer-reset button {
+    background: none; border: none; color: var(--ink-2);
+    font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+  }
+  .footer-reset button:hover { color: var(--c-common); }
+
+  /* ─── MOBILE BOTTOM NAV ─── */
+  .mobile-nav {
+    display: none;
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
+    background: rgba(255,255,255,.95);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid var(--line);
+    padding: 8px 4px calc(8px + env(safe-area-inset-bottom));
+  }
+  .mobile-nav-row { display: flex; justify-content: space-around; }
+  .m-tab {
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+    padding: 5px 6px; border: none; background: none;
+    cursor: pointer; border-radius: 10px;
+    font-family: inherit; min-width: 50px; transition: all .18s;
+  }
+  .m-tab-icon { font-size: 1.25rem; line-height: 1; transition: transform .18s; }
+  .m-tab-label { font-size: .6rem; color: var(--ink-3); font-weight: 600; white-space: nowrap; }
+  .m-tab.active .m-tab-icon { transform: scale(1.15); }
+  .m-tab.active[data-cat="all"]     .m-tab-label { color: var(--ink); }
+  .m-tab.active[data-cat="common"]  .m-tab-label { color: var(--c-common); }
+  .m-tab.active[data-cat="text"]    .m-tab-label { color: var(--c-text); }
+  .m-tab.active[data-cat="window"]  .m-tab-label { color: var(--c-window); }
+  .m-tab.active[data-cat="system"]  .m-tab-label { color: var(--c-system); }
+  .m-tab.active[data-cat="gesture"] .m-tab-label { color: var(--c-gesture); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 800px) {
+    .page { padding: 24px 16px 100px; }
+    .hero { grid-template-columns: 1fr; gap: 28px; padding: 28px 24px; }
+    .hero::before { display: none; }
+    .ring-wrap { flex-direction: row; align-items: center; gap: 20px; }
+    .ring { width: 100px; height: 100px; }
+    .ring-label .pct { font-size: 22px; }
+    .ring-label .lbl { font-size: 10px; }
+    .tab-nav-desktop { display: none; }
+    .mobile-nav { display: block; }
+    .tabs-sticky { display: none; }
+    .card { grid-template-columns: 1fr auto; gap: 16px; padding: 16px 18px; }
+    .card .keys { grid-column: 1 / -1; grid-row: 1; }
+    .card .body { grid-column: 1; grid-row: 2; }
+    .card .card-actions { grid-column: 2; grid-row: 2; align-self: start; }
+    .btn-learn .btn-label { display: none; }
+    .btn-learn { padding: 0 10px; gap: 0; }
+    .btn-useful { width: 30px; height: 30px; font-size: 13px; }
+    .hero h1 { font-size: 1.75rem; }
+    .hero-meta { gap: 16px; }
+    .hero-meta .stat b { font-size: 18px; }
+  }
+
+  @media (min-width: 801px) {
+    .mobile-nav { display: none !important; }
+  }
+
+  /* ─── PRACTICE BANNER ─── */
+  .practice-banner {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 24px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    margin-top: 16px;
+    cursor: pointer;
+    transition: box-shadow .2s, transform .15s, border-color .2s;
+  }
+  .practice-banner:hover {
+    border-color: var(--c-system);
+    box-shadow: 0 4px 20px -8px rgba(74,123,216,.2);
+    transform: translateY(-1px);
+  }
+  .pb-left { display: flex; align-items: center; gap: 14px; }
+  .pb-icon {
+    width: 44px; height: 44px; border-radius: 12px;
+    background: var(--c-system-soft);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; flex-shrink: 0;
+  }
+  .pb-title { font-size: 15px; font-weight: 700; margin-bottom: 2px; }
+  .pb-sub   { font-size: 12px; color: var(--ink-2); }
+  .pb-cta {
+    font-size: 13px; font-weight: 700;
+    color: var(--c-system);
+    background: var(--c-system-soft);
+    padding: 8px 16px; border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  /* ─── QUIZ OVERLAY ─── */
+  .quiz-overlay {
+    position: fixed; inset: 0; z-index: 500;
+    background: var(--bg);
+    display: none; flex-direction: column;
+    overflow-y: auto;
+  }
+  .quiz-overlay.active { display: flex; }
+
+  .quiz-topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 24px;
+    background: rgba(250,246,240,.92);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+    position: sticky; top: 0; z-index: 10;
+    flex-wrap: wrap; gap: 8px;
+  }
+  .quiz-score-row {
+    display: flex; gap: 16px; align-items: center;
+    font-size: 14px; font-weight: 600;
+  }
+  .qs-correct { color: var(--learned); }
+  .qs-wrong   { color: var(--c-common); }
+  .qs-progress { color: var(--ink-3); font-size: 13px; }
+  .btn-quiz-close {
+    display: flex; align-items: center; gap: 5px;
+    background: none; border: 1.5px solid var(--line-strong);
+    color: var(--ink-2); border-radius: 999px;
+    padding: 6px 14px; font-size: 13px; font-weight: 600;
+    cursor: pointer; font-family: inherit; transition: all .15s;
+  }
+  .btn-quiz-close:hover { border-color: var(--ink-2); color: var(--ink); }
+
+  .quiz-pbar { height: 3px; background: var(--line); }
+  .quiz-pbar-fill {
+    height: 100%; background: var(--c-system);
+    transition: width .35s cubic-bezier(.4,0,.2,1);
+  }
+
+  .quiz-body {
+    flex: 1; display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 48px 20px 64px;
+  }
+
+  .q-cat-tag {
+    display: inline-block;
+    font-size: 11px; font-weight: 700; letter-spacing: .06em;
+    text-transform: uppercase;
+    padding: 4px 12px; border-radius: 999px;
+    margin-bottom: 20px;
+  }
+
+  .quiz-card {
+    width: 100%; max-width: 560px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: 40px 36px 32px;
+    text-align: center;
+    box-shadow: 0 2px 0 rgba(60,45,25,.02), 0 24px 48px -24px rgba(60,45,25,.12);
+  }
+  .q-num { font-size: 11px; color: var(--ink-3); font-weight: 600;
+           letter-spacing: .05em; text-transform: uppercase; margin-bottom: 16px; }
+  .q-scenario-lbl {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+    color: var(--ink-3); margin-bottom: 14px;
+  }
+  .q-scenario {
+    font-size: 20px; font-weight: 700; line-height: 1.5;
+    letter-spacing: -.01em; color: var(--ink);
+    max-width: 400px; margin: 0 auto 28px;
+  }
+
+  .q-input {
+    min-height: 68px;
+    border: 2px dashed var(--line-strong);
+    border-radius: 14px;
+    background: var(--bg-tint);
+    display: flex; align-items: center; justify-content: center;
+    padding: 14px 20px; margin-bottom: 12px;
+    transition: all .2s;
+    flex-wrap: wrap; gap: 6px;
+  }
+  .q-input.listening { border-color: var(--c-system); border-style: solid; background: var(--c-system-soft); }
+  .q-input.correct   { border-color: var(--learned); border-style: solid; background: var(--learned-soft); }
+  .q-input.wrong     { border-color: var(--c-common); border-style: solid; background: var(--c-common-soft); }
+  .q-input-hint { font-size: 13px; color: var(--ink-3); font-weight: 500; }
+
+  /* multiple choice */
+  .q-choices-label { font-size: 12px; color: var(--ink-3); font-weight: 600; margin-bottom: 12px; }
+  .q-choices {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 10px; width: 100%; margin-bottom: 12px;
+  }
+  .q-choice {
+    display: flex; align-items: center; justify-content: center;
+    padding: 14px 10px; min-height: 58px;
+    background: var(--card); border: 2px solid var(--line);
+    border-radius: 14px; cursor: pointer;
+    transition: border-color .15s, background .15s, transform .1s;
+    font-family: inherit;
+  }
+  .q-choice:hover:not(.disabled) {
+    border-color: var(--c-system); background: var(--c-system-soft); transform: translateY(-1px);
+  }
+  .q-choice.disabled { cursor: default; opacity: .35; pointer-events: none; transform: none; }
+  .q-choice.disabled.correct,
+  .q-choice.disabled.wrong { opacity: 1; pointer-events: none; }
+  .q-choice.correct { border-color: var(--learned); background: var(--learned-soft); }
+  .q-choice.wrong   { border-color: var(--c-common); background: var(--c-common-soft); }
+  @media (max-width: 500px) { .q-choices { grid-template-columns: 1fr; } }
+
+  .q-feedback {
+    font-size: 14px; font-weight: 600; min-height: 20px;
+    text-align: center; margin-bottom: 10px;
+  }
+  .q-feedback.correct { color: var(--learned); }
+  .q-feedback.wrong   { color: var(--c-common); }
+
+  .q-answer {
+    display: flex; flex-direction: column; align-items: center;
+    gap: 8px; min-height: 40px; margin-bottom: 20px;
+    opacity: 0; transition: opacity .3s;
+  }
+  .q-answer.show { opacity: 1; }
+  .qa-title {
+    font-size: 13px; font-weight: 700; color: var(--ink-2);
+    letter-spacing: -.005em;
+  }
+  .qa-keys { display: flex; align-items: center; justify-content: center; gap: 5px; flex-wrap: wrap; }
+
+  .quiz-nav {
+    display: flex; gap: 10px; width: 100%; max-width: 360px; margin: 0 auto;
+  }
+  .btn-skip {
+    flex: 1; height: 44px;
+    border: 1.5px solid var(--line-strong); background: transparent;
+    color: var(--ink-2); border-radius: 999px;
+    font-size: 13px; font-weight: 600;
+    cursor: pointer; font-family: inherit; transition: all .15s;
+  }
+  .btn-skip:hover { color: var(--ink); border-color: var(--ink-2); }
+  .btn-next {
+    flex: 2; height: 44px;
+    background: var(--ink); color: #fff; border: none; border-radius: 999px;
+    font-size: 14px; font-weight: 700;
+    cursor: pointer; font-family: inherit; transition: all .15s;
+    opacity: .3; pointer-events: none;
+  }
+  .btn-next.ready { opacity: 1; pointer-events: auto; }
+  .btn-next.ready:hover { background: #111; }
+
+  .self-btns { display: flex; gap: 10px; width: 100%; }
+  .btn-know {
+    flex: 1; height: 44px;
+    background: var(--learned-soft); color: var(--learned);
+    border: 1.5px solid var(--learned); border-radius: 999px;
+    font-size: 13px; font-weight: 700;
+    cursor: pointer; font-family: inherit; transition: all .15s;
+  }
+  .btn-know:hover { background: var(--learned); color: #fff; }
+  .btn-forget {
+    flex: 1; height: 44px;
+    background: var(--c-common-soft); color: var(--c-common);
+    border: 1.5px solid var(--c-common); border-radius: 999px;
+    font-size: 13px; font-weight: 700;
+    cursor: pointer; font-family: inherit; transition: all .15s;
+  }
+  .btn-forget:hover { background: var(--c-common); color: #fff; }
+
+  /* ─── QUIZ SELECTION SCREEN ─── */
+  .quiz-select {
+    flex: 1; display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 48px 20px 64px; text-align: center;
+  }
+  .qs-hero-title {
+    font-size: 26px; font-weight: 800; letter-spacing: -.02em; margin-bottom: 8px;
+  }
+  .qs-hero-sub {
+    font-size: 15px; color: var(--ink-2); margin-bottom: 36px; max-width: 340px;
+  }
+  .qs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    width: 100%; max-width: 620px;
+    margin-bottom: 24px;
+  }
+  @media (max-width: 500px) {
+    .qs-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  .qs-cat-card {
+    background: var(--card);
+    border: 2px solid var(--line);
+    border-radius: 18px;
+    padding: 20px 14px 18px;
+    cursor: pointer;
+    transition: border-color .15s, box-shadow .15s, transform .15s;
+    text-align: center;
+  }
+  .qs-cat-card:hover {
+    border-color: var(--c);
+    box-shadow: 0 6px 24px -8px color-mix(in srgb, var(--c) 35%, transparent);
+    transform: translateY(-2px);
+  }
+  .qs-cat-icon  { font-size: 26px; margin-bottom: 10px; line-height: 1; }
+  .qs-cat-name  { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+  .qs-cat-count { font-size: 12px; color: var(--ink-3); margin-bottom: 10px; }
+  .qs-cat-prog  {
+    display: inline-block;
+    font-size: 11px; font-weight: 700;
+    color: var(--c); background: var(--cs);
+    padding: 4px 10px; border-radius: 999px;
+  }
+  .qs-all-btn {
+    height: 48px; padding: 0 32px;
+    background: var(--ink); color: #fff;
+    border: none; border-radius: 999px;
+    font-size: 14px; font-weight: 700;
+    cursor: pointer; font-family: inherit; transition: background .15s;
+  }
+  .qs-all-btn:hover { background: #111; }
+  .qs-filter-row { margin-bottom: 20px; }
+  .qs-filter-btn {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 8px 18px; border-radius: 999px;
+    border: 1.5px solid var(--line-strong);
+    background: var(--card); color: var(--ink-2);
+    font-size: 13px; font-weight: 600;
+    cursor: pointer; font-family: inherit; transition: all .15s;
+  }
+  .qs-filter-btn:hover { border-color: var(--c-text); color: var(--c-text); }
+  .qs-filter-btn.active {
+    background: var(--c-text); color: #fff; border-color: var(--c-text);
+  }
+  .qs-cat-card.qs-empty { opacity: .35; cursor: default; pointer-events: none; }
+
+  /* end screen */
+  .quiz-end {
+    flex: 1; display: flex; align-items: center; justify-content: center; padding: 40px 20px;
+  }
+  .quiz-end-inner { text-align: center; max-width: 440px; }
+  .qe-emoji { font-size: 64px; margin-bottom: 16px; }
+  .qe-title { font-size: 28px; font-weight: 800; letter-spacing: -.02em; margin-bottom: 8px; }
+  .qe-sub   { font-size: 15px; color: var(--ink-2); margin-bottom: 32px; }
+  .qe-stats { display: flex; gap: 28px; justify-content: center; margin-bottom: 32px; }
+  .qe-stat b { font-size: 40px; font-weight: 800; display: block; line-height: 1; }
+  .qe-stat span { font-size: 12px; color: var(--ink-3); margin-top: 4px; display: block; }
+  .qe-btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .btn-restart {
+    height: 46px; padding: 0 28px;
+    background: var(--ink); color: #fff; border: none; border-radius: 999px;
+    font-size: 14px; font-weight: 700;
+    cursor: pointer; font-family: inherit; transition: all .15s;
+  }
+  .btn-restart:hover { background: #111; }
+  .btn-back {
+    height: 46px; padding: 0 24px;
+    background: var(--card); color: var(--ink);
+    border: 1.5px solid var(--line-strong); border-radius: 999px;
+    font-size: 14px; font-weight: 600;
+    cursor: pointer; font-family: inherit; transition: all .15s;
+  }
+  .btn-back:hover { border-color: var(--ink-2); }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <span class="hero-eyebrow"><span class="dot"></span>每天 3 分钟，效率提升一整天</span>
+      <h1>掌握 Mac 快捷键，<br>让双手<span class="accent">不再离开键盘</span>。</h1>
+      <p>从最常用的复制粘贴，到隐藏的窗口管理技巧 — 一份循序渐进的清单，帮你把每一个动作变成肌肉记忆。</p>
+      <div class="hero-meta">
+        <div class="stat"><b id="stat-total">0</b><span>快捷键总数</span></div>
+        <div class="divider"></div>
+        <div class="stat"><b id="stat-learned">0</b><span>已掌握</span></div>
+        <div class="divider"></div>
+        <div class="stat"><b>5</b><span>类别</span></div>
+      </div>
+    </div>
+    <div class="ring-wrap">
+      <div class="ring">
+        <svg width="160" height="160" viewBox="0 0 160 160">
+          <circle class="track" cx="80" cy="80" r="64" fill="none" stroke-width="12"/>
+          <circle id="ring-fill" class="fill" cx="80" cy="80" r="64" fill="none" stroke-width="12"
+                  stroke-dasharray="402.12" stroke-dashoffset="402.12"/>
+        </svg>
+        <div class="ring-label">
+          <div class="pct"><span id="ring-pct">0</span><sup>%</sup></div>
+          <div class="lbl">已学会</div>
+        </div>
+      </div>
+      <div class="ring-caption" id="ring-caption">开始你的第一个吧</div>
+    </div>
+  </section>
+
+  <!-- PRACTICE BANNER -->
+  <div class="practice-banner" onclick="startQuiz()">
+    <div class="pb-left">
+      <div class="pb-icon">🎯</div>
+      <div>
+        <div class="pb-title">情景练习 · 按单元逐个击破</div>
+        <div class="pb-sub">选一个类别开始练，用真实场景代替死记硬背</div>
+      </div>
+    </div>
+    <div class="pb-cta">开始闯关 →</div>
+  </div>
+
+  <!-- TABS (desktop) -->
+  <div class="tabs-sticky">
+    <nav class="tabs" id="tabs">
+      <button class="tab active" data-cat="all"><span class="swatch"></span>全部 <span class="count" data-count="all">0</span></button>
+      <button class="tab" data-cat="common"><span class="swatch"></span>常用操作 <span class="count" data-count="common">0</span></button>
+      <button class="tab" data-cat="text"><span class="swatch"></span>文字编辑 <span class="count" data-count="text">0</span></button>
+      <button class="tab" data-cat="window"><span class="swatch"></span>窗口管理 <span class="count" data-count="window">0</span></button>
+      <button class="tab" data-cat="system"><span class="swatch"></span>系统功能 <span class="count" data-count="system">0</span></button>
+      <button class="tab" data-cat="gesture"><span class="swatch"></span>触控板手势 <span class="count" data-count="gesture">0</span></button>
+    </nav>
+  </div>
+
+  <div class="list-header">
+    <h2 id="list-title">全部快捷键</h2>
+    <div class="meta" id="list-meta"></div>
+  </div>
+
+  <div class="list" id="list"></div>
+
+  <div class="footer-reset">
+    <button id="reset-btn">重置学习进度</button>
+  </div>
+</div>
+
+<!-- QUIZ OVERLAY -->
+<div class="quiz-overlay" id="quiz-overlay">
+  <div class="quiz-topbar">
+    <button class="btn-quiz-close" onclick="showQuizSelect()">← 选择单元</button>
+    <button class="btn-quiz-close" onclick="closeQuiz()" style="opacity:.5;margin-left:-4px">✕ 退出</button>
+    <div class="quiz-score-row">
+      <span class="qs-correct">✓ <span id="qs-c">0</span></span>
+      <span class="qs-wrong">✗ <span id="qs-w">0</span></span>
+      <span class="qs-progress" id="qs-p">0/0</span>
+    </div>
+  </div>
+  <div class="quiz-pbar"><div class="quiz-pbar-fill" id="qpbar" style="width:0%"></div></div>
+  <div class="quiz-body" id="quiz-body"></div>
+</div>
+
+<!-- MOBILE BOTTOM NAV -->
+<nav class="mobile-nav">
+  <div class="mobile-nav-row" id="mobile-tabs">
+    <button class="m-tab active" data-cat="all"><span class="m-tab-icon">📚</span><span class="m-tab-label">全部</span></button>
+    <button class="m-tab" data-cat="common"><span class="m-tab-icon">📋</span><span class="m-tab-label">常用</span></button>
+    <button class="m-tab" data-cat="text"><span class="m-tab-icon">✏️</span><span class="m-tab-label">文字</span></button>
+    <button class="m-tab" data-cat="window"><span class="m-tab-icon">🪟</span><span class="m-tab-label">窗口</span></button>
+    <button class="m-tab" data-cat="system"><span class="m-tab-icon">⚙️</span><span class="m-tab-label">系统</span></button>
+    <button class="m-tab" data-cat="gesture"><span class="m-tab-icon">👆</span><span class="m-tab-label">手势</span></button>
+  </div>
+</nav>
+
+<script>
+const CAT_LABEL = {
+  common: '常用操作', text: '文字编辑',
+  window: '窗口管理', system: '系统功能', gesture: '触控板手势',
+};
+
+const K = sym => ({ t:'sym', v:sym });
+const T = txt => ({ t:'txt', v:txt });
+const P = { plus:true };
+
+const SHORTCUTS = [
+  // 常用操作
+  {id:'c1',cat:'common',keys:[K('⌘'),P,T('C')],
+   title:'复制选中内容',desc:'把当前选中的文字、文件或图片放进剪贴板。配合 ⌘+V 粘贴 — Mac 上最高频的两个键。',
+   scenario:'你选中了一段文章里的精彩段落，要先把它存进剪贴板，准备粘到笔记里。'},
+  {id:'c2',cat:'common',keys:[K('⌘'),P,T('V')],
+   title:'粘贴',desc:'把剪贴板里最近的内容粘到光标位置。',
+   scenario:'你刚复制了朋友发来的地址，现在需要把它填进地图的搜索框里。'},
+  {id:'c3',cat:'common',keys:[K('⌘'),P,T('X')],
+   title:'剪切',desc:'复制 + 删除原位置内容。在 Finder 里需配合 ⌘+⌥+V 完成移动。',
+   scenario:'你在写邮件，发现一段话放错了位置，想把它移到开头去。'},
+  {id:'c4',cat:'common',keys:[K('⌘'),P,T('Z')],
+   title:'撤销上一步',desc:'后悔药 — 几乎每个 Mac 应用都支持，可以连续撤销多步。',
+   scenario:'你不小心删掉了刚写好的一整段文字，想立刻把它找回来。'},
+  {id:'c5',cat:'common',keys:[K('⌘'),P,K('⇧'),P,T('Z')],
+   title:'重做',desc:'撤销过头了？再按这个把刚才撤掉的步骤补回来。',
+   scenario:'你撤销了太多步，刚才做的那个修改也被还原了，想把它重新恢复。'},
+  {id:'c6',cat:'common',keys:[K('⌘'),P,T('A')],
+   title:'全选',desc:'选中当前区域内的所有内容 — 文档全文、Finder 里所有文件。',
+   scenario:'你想一次性把整篇文档的内容全选中，复制到另一个地方。'},
+  {id:'c7',cat:'common',keys:[K('⌘'),P,T('S')],
+   title:'保存',desc:'保存当前文档。养成每写两段就按一下的肌肉记忆。',
+   scenario:'你刚写完一份重要报告，关机前想确认所有内容已经保存。'},
+  {id:'c8',cat:'common',keys:[K('⌘'),P,T('F')],
+   title:'查找',desc:'在当前页面或文档里搜索关键词，再用 ⌘+G 跳到下一个匹配。',
+   scenario:'你在看一篇很长的文档，想快速定位「预算」这个词出现在哪里。'},
+
+  // 文字编辑
+  {id:'t1',cat:'text',keys:[K('⌥'),P,K('⌫')],
+   title:'删除上一个单词',desc:'不用按住退格不放 — 一次性把光标左侧的整个单词删掉。',
+   scenario:'你刚打了一个英文单词，拼写错了，想快速把整个词删掉重新打。'},
+  {id:'t2',cat:'text',keys:[K('⌘'),P,K('⌫')],
+   title:'删除整行',desc:'从光标位置一直删到行首，写代码或改长句时特别顺手。',
+   scenario:'你写了一整行代码，发现逻辑完全错了，想一次性把这一行全删掉。'},
+  {id:'t3',cat:'text',keys:[K('⌥'),P,T('←')],
+   title:'光标跳到上一个单词',desc:'按单词移动光标，比一个字一个字按方向键快得多。',
+   scenario:'你在一段很长的英文句子里，想把光标快速往左跳回到上一个单词。'},
+  {id:'t4',cat:'text',keys:[K('⌥'),P,T('→')],
+   title:'光标跳到下一个单词',desc:'同上，反方向。配合 ⇧ 还能按单词选中。',
+   scenario:'你在写英文邮件，想跳过几个单词去修改后面那个词。'},
+  {id:'t5',cat:'text',keys:[K('⌘'),P,T('←')],
+   title:'光标跳到行首',desc:'瞬间回到这一行的开头 — 比 Home 键直观。',
+   scenario:'你在一行很长文字的末尾，想直接跳回行首去改开头那个词。'},
+  {id:'t6',cat:'text',keys:[K('⌘'),P,T('→')],
+   title:'光标跳到行尾',desc:'瞬间跳到这一行的末尾。',
+   scenario:'你在一行文字的开头，想快速跳到行尾去补充一些内容。'},
+  {id:'t7',cat:'text',keys:[K('⌘'),P,K('⇧'),P,T('↑')],
+   title:'选中到文档开头',desc:'从光标位置一路选到文档最开始。',
+   scenario:'你想删除从现在光标位置到文档最开头的所有内容。'},
+  {id:'t8',cat:'text',keys:[K('⌃'),P,T('A')],
+   title:'光标到行首 (Emacs 风)',desc:'⌘+← 之外的另一个选择，在所有文本框里都能用。',
+   scenario:'你在终端输了一串很长的命令，想把光标移回到最开头修改第一个参数。'},
+
+  // 窗口管理
+  {id:'w1',cat:'window',keys:[K('⌃'),P,K('⌘'),P,T('F')],
+   title:'切换全屏',desc:'把当前窗口推入全屏空间。再按一次回到原桌面 — 写代码、看视频时屏幕利用率拉满。',
+   scenario:'你要用 Keynote 做演示，想让它铺满整个屏幕，不被其他窗口打扰。'},
+  {id:'w2',cat:'window',keys:[K('⌘'),P,T('M')],
+   title:'最小化窗口',desc:'把窗口收进 Dock 右侧。⌘+⌥+M 一次性最小化所有窗口。',
+   scenario:'你暂时不需要当前这个窗口了，想把它收到 Dock 里，等会儿再找出来用。'},
+  {id:'w3',cat:'window',keys:[K('⌘'),P,T('H')],
+   title:'隐藏当前应用',desc:'立刻让当前应用所有窗口消失 — 老板来了最爱用的招。⌘+Tab 即可恢复。',
+   scenario:'老板突然走过来，你屏幕上开着跟工作无关的东西，需要一秒藏起来。'},
+  {id:'w4',cat:'window',keys:[K('⌘'),P,K('⌥'),P,T('H')],
+   title:'隐藏其他应用',desc:'只留下当前这个，其他全部隐藏。专注模式利器。',
+   scenario:'你要专心写东西，想把除了这个编辑器以外的所有窗口全部藏起来。'},
+  {id:'w5',cat:'window',keys:[K('⌘'),P,T('`')],
+   title:'切换同一应用的窗口',desc:'在同一个 App 的多个窗口之间循环 — 比如三个 Chrome 窗口。',
+   scenario:'你同时开了三个 Chrome 窗口，分别放着不同项目，想在它们之间来回切换。'},
+  {id:'w6',cat:'window',keys:[K('⌘'),P,T('Tab')],
+   title:'切换应用',desc:'最熟悉的多任务切换。按住 ⌘ 不放可以反复点 Tab 选目标。',
+   scenario:'你在写文档时需要切去浏览器查个资料，查完再切回来继续写。'},
+  {id:'w7',cat:'window',keys:[K('⌘'),P,T('W')],
+   title:'关闭当前窗口',desc:'只关一个窗口，App 还活着。⌘+Q 才是彻底退出。',
+   scenario:'你开了一个临时标签页查了个信息，现在用完了，想把它关掉。'},
+
+  // 系统功能
+  {id:'s1',cat:'system',keys:[K('⌘'),P,K('␣')],
+   title:'呼出 Spotlight 搜索',desc:'启动应用、查找文件、单位换算、简单算数 — Mac 上最该用、最被低估的入口。',
+   scenario:'你想打开 Slack，但不想用鼠标去 Dock 里一个一个找。'},
+  {id:'s2',cat:'system',keys:[K('⌘'),P,K('⇧'),P,T('5')],
+   title:'截图工具',desc:'区域 / 整屏 / 录屏一站式 — 还能直接录制选定区域的屏幕。',
+   scenario:'你想录一段操作演示的视频发给远程同事，而不只是截图。'},
+  {id:'s3',cat:'system',keys:[K('⌘'),P,K('⇧'),P,T('4')],
+   title:'区域截图',desc:'拖动选区，松手就保存到桌面。按住空格还能整窗口截。',
+   scenario:'你在网上看到了一个价格对比表格，想截一小块图保存下来。'},
+  {id:'s4',cat:'system',keys:[K('⌘'),P,K('⇧'),P,T('3')],
+   title:'整屏截图',desc:'一键拍下整个屏幕。多显示器会分别保存。',
+   scenario:'你需要把整个屏幕截图发给技术支持，让他们看到完整的界面报错。'},
+  {id:'s5',cat:'system',keys:[K('⌘'),P,K('⌃'),P,T('Q')],
+   title:'锁屏',desc:'离开座位前一定要按 — Touch ID 解锁回来。',
+   scenario:'你要去开会，离开座位前不想让路过的同事看到你的屏幕。'},
+  {id:'s6',cat:'system',keys:[K('⌘'),P,K('⌥'),P,K('⎋')],
+   title:'强制退出',desc:'应用卡死时的最后手段，弹出强制退出窗口。',
+   scenario:'你的浏览器已经几分钟没反应了，一直转圈圈，完全停不下来。'},
+  {id:'s7',cat:'system',keys:[K('fn'),P,T('F11')],
+   title:'显示桌面',desc:'瞬间把所有窗口推到屏幕边缘，露出桌面。再按一次复位。',
+   scenario:'你打开了十几个窗口，想快速找一下之前下载到桌面的那个文件。'},
+  {id:'s8',cat:'system',keys:[K('⌘'),P,K('⌃'),P,T('␣')],
+   title:'输入 Emoji 与符号',desc:'在任何输入框唤出表情 / 特殊符号面板。',
+   scenario:'你在用中文回复消息，想在句子里加一个表情符号。'},
+
+  // 触控板手势
+  {id:'g1',cat:'gesture',keys:[T('三指 ←/→')],
+   title:'切换桌面空间',desc:'三指水平滑动在多桌面 / 全屏应用之间切换 — 像翻卡片。',
+   scenario:'你有两个虚拟桌面，一个放浏览器，一个放代码编辑器，想在它们之间快速切换。'},
+  {id:'g2',cat:'gesture',keys:[T('三指 ↑')],
+   title:'调度中心',desc:'看到所有打开的窗口和桌面空间。',
+   scenario:'你同时开着好多窗口，想一眼看到全部，找出你需要用的那个。'},
+  {id:'g3',cat:'gesture',keys:[T('三指 ↓')],
+   title:'当前应用所有窗口',desc:'同一个 App 的所有窗口平铺在屏幕上，方便挑选。',
+   scenario:'你同时开了好几个 Safari 窗口，想把它们全都平铺出来，选一个进去。'},
+  {id:'g4',cat:'gesture',keys:[T('双指外扩')],
+   title:'放大',desc:'在图片、网页、地图上展开两指 — 内容随之放大。',
+   scenario:'你在看一张截图，上面有段文字太小了，想放大看清楚细节。'},
+  {id:'g5',cat:'gesture',keys:[T('双指内捏')],
+   title:'缩小',desc:'反过来 — 把画面捏小。',
+   scenario:'你把地图放大得太大了，想缩回去看完整的地区范围。'},
+  {id:'g6',cat:'gesture',keys:[T('拇指 + 三指外扩')],
+   title:'回到桌面',desc:'四个手指像剥橘子一样张开，把所有窗口推开露出桌面。',
+   scenario:'所有窗口把桌面遮得严严实实，你需要找桌面上存着的一个文件夹。'},
+  {id:'g7',cat:'gesture',keys:[T('三指点按')],
+   title:'查询单词 / 数据检测',desc:'三指轻点一个单词或日期，弹出释义、地图或日历。',
+   scenario:'你在读英文文章，遇到一个不认识的单词，想直接点一下查到它的中文释义。'},
+];
+
+/* ── gesture SVGs ── */
+const dot  = (cx,cy,r=4.2) => `<circle class="finger" cx="${cx}" cy="${cy}" r="${r}"/>`;
+const aR = (cx,cy) => `<polygon class="arrow" points="${cx},${cy-3.5} ${cx},${cy+3.5} ${cx+4.5},${cy}"/>`;
+const aL = (cx,cy) => `<polygon class="arrow" points="${cx},${cy-3.5} ${cx},${cy+3.5} ${cx-4.5},${cy}"/>`;
+const aU = (cx,cy) => `<polygon class="arrow" points="${cx-3.5},${cy} ${cx+3.5},${cy} ${cx},${cy-4.5}"/>`;
+const aD = (cx,cy) => `<polygon class="arrow" points="${cx-3.5},${cy} ${cx+3.5},${cy} ${cx},${cy+4.5}"/>`;
+const GESTURE_SVG = {
+  g1:`<svg width="40" height="40" viewBox="0 0 40 40"><path class="track" d="M8 20 L32 20"/>${aL(7,20)}${aR(33,20)}${dot(15,20)}${dot(20,20)}${dot(25,20)}</svg>`,
+  g2:`<svg width="40" height="40" viewBox="0 0 40 40"><path class="track" d="M20 28 L20 12"/>${aU(20,11)}${dot(15,28)}${dot(20,28)}${dot(25,28)}</svg>`,
+  g3:`<svg width="40" height="40" viewBox="0 0 40 40"><path class="track" d="M20 12 L20 28"/>${aD(20,29)}${dot(15,12)}${dot(20,12)}${dot(25,12)}</svg>`,
+  g4:`<svg width="40" height="40" viewBox="0 0 40 40">${dot(15,20)}${dot(25,20)}${aL(8,20)}${aR(32,20)}<path class="track" d="M11 20 L15 20 M25 20 L29 20"/></svg>`,
+  g5:`<svg width="40" height="40" viewBox="0 0 40 40">${dot(15,20)}${dot(25,20)}${aR(13,20)}${aL(27,20)}</svg>`,
+  g6:`<svg width="40" height="40" viewBox="0 0 40 40">${dot(20,9,3.5)}${dot(11,28,3.5)}${dot(20,30,3.5)}${dot(29,28,3.5)}${aU(20,5)}${aL(7,30)}${aR(33,30)}</svg>`,
+  g7:`<svg width="40" height="40" viewBox="0 0 40 40"><circle class="track" cx="20" cy="20" r="11"/>${dot(14,20)}${dot(20,20)}${dot(26,20)}</svg>`,
+};
+
+/* ── state ── */
+const STORAGE_KEY = 'mac-shortcuts-learned-v2';
+const FILTER_KEY  = 'mac-shortcuts-filter-v2';
+function loadLearned() { try { return new Set(JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]')); } catch { return new Set(); } }
+function saveLearned(s) { localStorage.setItem(STORAGE_KEY, JSON.stringify([...s])); }
+const USEFUL_KEY = 'mac-shortcuts-useful-v1';
+function loadUseful() { try { return new Set(JSON.parse(localStorage.getItem(USEFUL_KEY)||'[]')); } catch { return new Set(); } }
+function saveUseful(s) { localStorage.setItem(USEFUL_KEY, JSON.stringify([...s])); }
+function loadFilter()  { return localStorage.getItem(FILTER_KEY) || 'all'; }
+function saveFilter(f) { localStorage.setItem(FILTER_KEY, f); }
+
+let learned = loadLearned();
+let useful  = loadUseful();
+let filter  = loadFilter();
+let lastJust = null;
+
+/* ── render keys ── */
+function renderKeys(item) {
+  if (item.cat === 'gesture' && GESTURE_SVG[item.id]) {
+    return `<div class="gesture-wrap"><span class="gesture-icon">${GESTURE_SVG[item.id]}</span><span class="gesture-label">${item.keys[0].v}</span></div>`;
+  }
+  const parts = item.keys.map(k => {
+    if (k.plus) return '<span class="plus">+</span>';
+    if (k.t === 'sym') return `<span class="key"><span class="sym">${k.v}</span></span>`;
+    return `<span class="key">${k.v}</span>`;
+  });
+  return `<div class="keys">${parts.join('')}</div>`;
+}
+
+/* ── card HTML ── */
+function cardHTML(item) {
+  const isLearned = learned.has(item.id);
+  const isUseful  = useful.has(item.id);
+  const justPop   = lastJust === item.id;
+  return `
+  <article class="card${isLearned?' learned':''}" data-cat="${item.cat}" data-id="${item.id}">
+    ${renderKeys(item)}
+    <div class="body">
+      <span class="tag"><span class="tag-dot"></span>${CAT_LABEL[item.cat]}</span>
+      <h3>${item.title}</h3>
+      <p>${item.desc}</p>
+    </div>
+    <div class="card-actions">
+      <button class="btn-useful${isUseful?' is-useful':''}" data-action="useful" data-id="${item.id}"
+        title="${isUseful?'取消有用标记':'标记为对我有用'}">${isUseful?'★':'☆'}</button>
+      <button class="btn-learn${isLearned?' is-learned':''}${justPop?' just-learned':''}"
+        data-action="toggle" data-id="${item.id}">
+        <span class="check"></span>
+        <span class="btn-label">${isLearned?'已学会':'标记学会'}</span>
+      </button>
+    </div>
+  </article>`;
+}
+
+/* ── render ── */
+function render() {
+  const filtered = filter === 'all' ? SHORTCUTS : SHORTCUTS.filter(s => s.cat === filter);
+  const listEl = document.getElementById('list');
+
+  listEl.innerHTML = filtered.length === 0
+    ? `<div class="empty"><div class="big">🌱</div><h3>这里还没有内容</h3><p>切换到其他类别看看</p></div>`
+    : filtered.map(cardHTML).join('');
+  lastJust = null;
+
+  // list header
+  const learnedInFilter = filtered.filter(s => learned.has(s.id)).length;
+  document.getElementById('list-title').textContent = filter === 'all' ? '全部快捷键' : CAT_LABEL[filter];
+  document.getElementById('list-meta').textContent  = `${learnedInFilter} / ${filtered.length} 已学会`;
+
+  // tab counts
+  const counts = { all: SHORTCUTS.length };
+  SHORTCUTS.forEach(s => counts[s.cat] = (counts[s.cat]||0)+1);
+  document.querySelectorAll('[data-count]').forEach(el => {
+    el.textContent = counts[el.dataset.count] || 0;
+  });
+
+  // active tabs (desktop + mobile)
+  document.querySelectorAll('.tab, .m-tab').forEach(t => {
+    t.classList.toggle('active', t.dataset.cat === filter);
+  });
+
+  // hero stats + ring
+  const total   = SHORTCUTS.length;
+  const tlCount = SHORTCUTS.filter(s => learned.has(s.id)).length;
+  const pct     = total === 0 ? 0 : Math.round(100 * tlCount / total);
+  document.getElementById('stat-total').textContent   = total;
+  document.getElementById('stat-learned').textContent = tlCount;
+  const C = 2 * Math.PI * 64; // r=64 → 402.12
+  document.getElementById('ring-fill').setAttribute('stroke-dashoffset', C * (1 - pct/100));
+  document.getElementById('ring-pct').textContent = pct;
+  const cap = document.getElementById('ring-caption');
+  if (tlCount === 0)     cap.textContent = '开始你的第一个吧';
+  else if (pct < 100)   cap.textContent = `还差 ${total - tlCount} 个，加油！`;
+  else                  cap.textContent = '🎉 全部掌握！';
+}
+
+/* ── events ── */
+function switchTab(cat) {
+  filter = cat;
+  saveFilter(cat);
+  render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+document.getElementById('tabs').addEventListener('click', e => {
+  const tab = e.target.closest('.tab');
+  if (tab) switchTab(tab.dataset.cat);
+});
+document.getElementById('mobile-tabs').addEventListener('click', e => {
+  const tab = e.target.closest('.m-tab');
+  if (tab) switchTab(tab.dataset.cat);
+});
+document.getElementById('list').addEventListener('click', e => {
+  const usefulBtn = e.target.closest('[data-action="useful"]');
+  if (usefulBtn) {
+    const id = usefulBtn.dataset.id;
+    if (useful.has(id)) useful.delete(id); else useful.add(id);
+    saveUseful(useful);
+    render();
+    return;
+  }
+  const btn = e.target.closest('[data-action="toggle"]');
+  if (!btn) return;
+  const id = btn.dataset.id;
+  if (learned.has(id)) { learned.delete(id); }
+  else { learned.add(id); lastJust = id; }
+  saveLearned(learned);
+  render();
+});
+document.getElementById('reset-btn').addEventListener('click', () => {
+  if (!confirm('重置所有学习进度？')) return;
+  learned = new Set(); saveLearned(learned); render();
+});
+
+render();
+
+/* ══════════════════════════════════════
+   QUIZ MODE
+══════════════════════════════════════ */
+const CAT_STYLE = {
+  common: { color:'var(--c-common)',  bg:'var(--c-common-soft)' },
+  text:   { color:'var(--c-text)',    bg:'var(--c-text-soft)'   },
+  window: { color:'var(--c-window)',  bg:'var(--c-window-soft)' },
+  system: { color:'var(--c-system)',  bg:'var(--c-system-soft)' },
+  gesture:{ color:'var(--c-gesture)', bg:'var(--c-gesture-soft)'},
+};
+
+// Shortcuts whose key events can't be reliably intercepted in a browser:
+// • 系统功能 s1–s8：macOS 在浏览器之上处理（Spotlight、截图、锁屏…）
+// • 窗口管理 w1–w7：OS 层响应（全屏、最小化、隐藏、切换…），JS 看不到
+// • c7 ⌘S / c8 ⌘F：浏览器保存 / 搜索栏，OS 抢先触发
+const NO_DETECT = new Set([
+  's1','s2','s3','s4','s5','s6','s7','s8',
+  'w1','w2','w3','w4','w5','w6','w7',
+  'c7','c8',
+]);
+
+let qItems = [], qIdx = 0, qScore = {c:0,w:0,sk:0}, qAnswered = false, qKbd = null, qCurrentCat = 'all', qUsefulOnly = false;
+
+const CAT_META = [
+  { cat:'common',  label:'常用操作',   icon:'📋', color:'var(--c-common)',  soft:'var(--c-common-soft)'  },
+  { cat:'text',    label:'文字编辑',   icon:'✏️', color:'var(--c-text)',    soft:'var(--c-text-soft)'    },
+  { cat:'window',  label:'窗口管理',   icon:'🪟', color:'var(--c-window)',  soft:'var(--c-window-soft)'  },
+  { cat:'system',  label:'系统功能',   icon:'⚙️', color:'var(--c-system)',  soft:'var(--c-system-soft)'  },
+  { cat:'gesture', label:'触控板手势', icon:'👆', color:'var(--c-gesture)', soft:'var(--c-gesture-soft)' },
+];
+
+function parseExpected(keys) {
+  const m = {cmd:false,alt:false,ctrl:false,shift:false};
+  let k = null;
+  for (const x of keys) {
+    if (x.plus) continue;
+    const v = x.v;
+    if (v==='⌘'){m.cmd=true;continue;}
+    if (v==='⌥'){m.alt=true;continue;}
+    if (v==='⌃'){m.ctrl=true;continue;}
+    if (v==='⇧'){m.shift=true;continue;}
+    if (v==='fn') continue;
+    const MAP = {'⌫':'Backspace','⎋':'Escape','␣':' ','←':'ArrowLeft','→':'ArrowRight',
+                 '↑':'ArrowUp','↓':'ArrowDown','Tab':'Tab','F11':'F11','`':'`'};
+    k = MAP[v] ?? v.toLowerCase();
+  }
+  return {...m, key:k};
+}
+
+function evMatches(e, exp) {
+  if (!exp.key) return false;
+  const k = exp.key === ' ' ? e.key === ' ' : e.key.toLowerCase() === exp.key.toLowerCase() || e.key === exp.key;
+  return e.metaKey===exp.cmd && e.altKey===exp.alt && e.ctrlKey===exp.ctrl && e.shiftKey===exp.shift && k;
+}
+
+function generateOptions(item) {
+  // 优先从同类别挑干扰项（更有辨析度）
+  let pool = SHORTCUTS.filter(s => s.cat === item.cat && s.id !== item.id);
+  if (pool.length < 3) {
+    pool = pool.concat(SHORTCUTS.filter(s => s.cat !== item.cat && s.id !== item.id));
+  }
+  const shuffled = [...pool].sort(() => Math.random() - .5);
+  return [item, ...shuffled.slice(0, 3)].sort(() => Math.random() - .5);
+}
+
+function chooseOption(btn, chosenId, correctId) {
+  if (qAnswered) return;
+  // 高亮正确 / 错误选项
+  document.querySelectorAll('.q-choice').forEach(b => {
+    b.classList.add('disabled');
+    if (b.dataset.id === correctId) b.classList.add('correct');
+  });
+  if (chosenId !== correctId) btn.classList.add('wrong');
+  handleAnswer(chosenId === correctId, qItems[qIdx]);
+}
+
+function keyLabel(e) {
+  const parts = [];
+  if (e.metaKey)  parts.push('⌘');
+  if (e.ctrlKey)  parts.push('⌃');
+  if (e.altKey)   parts.push('⌥');
+  if (e.shiftKey) parts.push('⇧');
+  const kmap = {' ':'␣','Backspace':'⌫','Escape':'⎋','ArrowLeft':'←','ArrowRight':'→','ArrowUp':'↑','ArrowDown':'↓'};
+  parts.push(kmap[e.key] ?? e.key.toUpperCase());
+  return parts;
+}
+
+function keysHTML(parts) {
+  return parts.map(p=>`<span class="key"><span class="sym">${p}</span></span>`).join('<span class="plus">+</span>');
+}
+
+function startQuiz() {
+  document.getElementById('quiz-overlay').classList.add('active');
+  document.body.style.overflow='hidden';
+  document.getElementById('qs-c').textContent='0';
+  document.getElementById('qs-w').textContent='0';
+  document.getElementById('qs-p').textContent='';
+  document.getElementById('qpbar').style.width='0%';
+  showQuizSelect();
+}
+
+function showQuizSelect() {
+  removeKbd();
+  qAnswered = false;
+  const usefulTotal = SHORTCUTS.filter(s => useful.has(s.id)).length;
+  const cardsHTML = CAT_META.map(m => {
+    const catItems = SHORTCUTS.filter(s => s.cat === m.cat);
+    const pool  = qUsefulOnly ? catItems.filter(s => useful.has(s.id)) : catItems;
+    const total = pool.length;
+    const done  = pool.filter(s => learned.has(s.id)).length;
+    const empty = total === 0;
+    const bar   = empty ? '还没有标记' : (done >= total ? '✓ 全部掌握！' : `已掌握 ${done} / ${total}`);
+    return `
+      <div class="qs-cat-card${empty?' qs-empty':''}"
+           ${empty?'':`onclick="startQuizWithCat('${m.cat}')"`}
+           style="--c:${m.color};--cs:${m.soft}">
+        <div class="qs-cat-icon">${m.icon}</div>
+        <div class="qs-cat-name">${m.label}</div>
+        <div class="qs-cat-count">${total} 个操作</div>
+        <div class="qs-cat-prog">${bar}</div>
+      </div>`;
+  }).join('');
+  const allTotal = qUsefulOnly ? usefulTotal : SHORTCUTS.length;
+  document.getElementById('quiz-body').innerHTML = `
+    <div class="quiz-select">
+      <div class="qs-hero-title">选择练习单元</div>
+      <div class="qs-hero-sub">从一个类别开始，先熟悉再挑战全部</div>
+      <div class="qs-filter-row">
+        <button class="qs-filter-btn${qUsefulOnly?' active':''}" onclick="toggleUsefulFilter()">
+          ★ 只练标记有用的${usefulTotal>0?' ('+usefulTotal+')':''}
+        </button>
+      </div>
+      <div class="qs-grid">${cardsHTML}</div>
+      ${allTotal>0?`<button class="qs-all-btn" onclick="startQuizWithCat('all')">🎯 全部混合考（${allTotal} 题）</button>`
+        :'<div style="color:var(--ink-3);font-size:14px">先去列表页用 ★ 标记你觉得有用的快捷键</div>'}
+    </div>`;
+}
+
+function toggleUsefulFilter() {
+  qUsefulOnly = !qUsefulOnly;
+  showQuizSelect();
+}
+
+function startQuizWithCat(cat) {
+  qCurrentCat = cat;
+  let pool = cat === 'all' ? SHORTCUTS : SHORTCUTS.filter(s => s.cat === cat);
+  if (qUsefulOnly) pool = pool.filter(s => useful.has(s.id));
+  if (pool.length === 0) { showQuizSelect(); return; }
+  qItems = [...pool].sort(() => Math.random() - .5);
+  qIdx=0; qScore={c:0,w:0,sk:0}; qAnswered=false;
+  showQ();
+}
+
+function closeQuiz() {
+  document.getElementById('quiz-overlay').classList.remove('active');
+  document.body.style.overflow='';
+  removeKbd();
+  render();
+}
+
+function removeKbd() {
+  if (qKbd) { document.removeEventListener('keydown', qKbd, true); qKbd=null; }
+}
+
+function showQ() {
+  removeKbd();
+  if (qIdx >= qItems.length) { showEnd(); return; }
+
+  qAnswered = false;
+  const item = qItems[qIdx];
+  const total = qItems.length;
+  const isGesture = item.cat === 'gesture';
+  const canDetect = !isGesture && !NO_DETECT.has(item.id);
+  const cs = CAT_STYLE[item.cat];
+
+  // header
+  document.getElementById('qs-c').textContent = qScore.c;
+  document.getElementById('qs-w').textContent = qScore.w;
+  document.getElementById('qs-p').textContent = `${qIdx+1}/${total}`;
+  document.getElementById('qpbar').style.width = (qIdx/total*100)+'%';
+
+  // answer keys HTML
+  const ansHTML = renderKeys(item);
+
+  let inputHTML;
+  if (canDetect) {
+    inputHTML = `<div class="q-input listening" id="qi">
+         <span class="q-input-hint" id="qi-hint">⌨️ 按下快捷键…</span>
+         <span id="qi-pressed" style="display:none;display:flex;gap:4px;flex-wrap:wrap;align-items:center;justify-content:center"></span>
+       </div>`;
+  } else {
+    const opts = generateOptions(item);
+    inputHTML = `<div class="q-choices-label">选择正确的操作 👇</div>
+      <div class="q-choices" id="qi">
+        ${opts.map(opt => `<button class="q-choice" data-id="${opt.id}"
+          onclick="chooseOption(this,'${opt.id}','${item.id}')">${renderKeys(opt)}</button>`).join('')}
+      </div>`;
+  }
+
+  document.getElementById('quiz-body').innerHTML = `
+    <span class="q-cat-tag" style="color:${cs.color};background:${cs.bg}">
+      ● ${CAT_LABEL[item.cat]}
+    </span>
+    <div class="quiz-card">
+      <div class="q-num">第 ${qIdx+1} 题 / 共 ${total} 题</div>
+      <div class="q-scenario-lbl">📍 遇到这个情况，你会用什么操作？</div>
+      <div class="q-scenario">${item.scenario}</div>
+      ${inputHTML}
+      <div class="q-feedback" id="qfb"></div>
+      <div class="q-answer" id="qa">
+        <div class="qa-title" id="qa-title"></div>
+        <div class="qa-keys">${ansHTML}</div>
+      </div>
+    </div>
+    <div class="quiz-nav" style="margin-top:20px">
+      <button class="btn-skip" onclick="skipQ()">跳过</button>
+      <button class="btn-next" id="qnext" onclick="nextQ()">下一题 →</button>
+    </div>`;
+
+  if (!canDetect) return;
+
+  // keyboard listener
+  qKbd = (e) => {
+    if (qAnswered) return;
+    if (['Meta','Alt','Control','Shift'].includes(e.key)) return;
+    e.preventDefault(); e.stopPropagation();
+
+    const parts = keyLabel(e);
+    const hintEl = document.getElementById('qi-hint');
+    const pressedEl = document.getElementById('qi-pressed');
+    if (hintEl) hintEl.style.display = 'none';
+    if (pressedEl) { pressedEl.style.display='flex'; pressedEl.innerHTML = keysHTML(parts); }
+
+    const exp = parseExpected(item.keys);
+    handleAnswer(evMatches(e, exp), item);
+  };
+  document.addEventListener('keydown', qKbd, true);
+}
+
+function selfAssess(knew) { qAnswered=true; handleAnswer(knew, qItems[qIdx]); }
+
+function handleAnswer(ok, item) {
+  qAnswered = true;
+  removeKbd();
+  const titleEl = document.getElementById('qa-title');
+  if (titleEl) titleEl.textContent = item.title;
+  const qi = document.getElementById('qi');
+  const isChoices = qi && qi.classList.contains('q-choices');
+  if (ok) {
+    qScore.c++;
+    if (!isChoices) qi.className = 'q-input correct';
+    document.getElementById('qfb').textContent = '✓ 答对了！';
+    document.getElementById('qfb').className = 'q-feedback correct';
+    learned.add(item.id); saveLearned(learned);
+  } else {
+    qScore.w++;
+    if (!isChoices) qi.className = 'q-input wrong';
+    document.getElementById('qfb').textContent = '✗ 这道题考的是：';
+    document.getElementById('qfb').className = 'q-feedback wrong';
+  }
+  document.getElementById('qa').classList.add('show');
+  document.getElementById('qs-c').textContent = qScore.c;
+  document.getElementById('qs-w').textContent = qScore.w;
+  document.getElementById('qnext').classList.add('ready');
+}
+
+function nextQ() { if (!qAnswered) return; qIdx++; showQ(); }
+
+function skipQ() {
+  if (qAnswered) { nextQ(); return; }
+  qScore.sk++; qAnswered=true;
+  const item = qItems[qIdx];
+  const titleEl = document.getElementById('qa-title');
+  if (titleEl && item) titleEl.textContent = item.title;
+  document.getElementById('qa').classList.add('show');
+  document.getElementById('qfb').textContent = '— 已跳过，答案是：';
+  document.getElementById('qfb').className = 'q-feedback';
+  if(document.getElementById('qi')) document.getElementById('qi').className='q-input';
+  document.getElementById('qnext').classList.add('ready');
+  removeKbd();
+}
+
+function showEnd() {
+  removeKbd();
+  const total = qItems.length;
+  const pct = Math.round(qScore.c / total * 100);
+  const emoji = pct>=90?'🏆':pct>=70?'🎉':pct>=50?'💪':'🌱';
+  const msg   = pct>=90?'全部掌握，厉害！':pct>=70?'做得不错！':pct>=50?'继续加油！':'多练几次就记住了！';
+  document.getElementById('quiz-body').innerHTML = `
+    <div class="quiz-end-inner">
+      <div class="qe-emoji">${emoji}</div>
+      <div class="qe-title">${msg}</div>
+      <div class="qe-sub">共 ${total} 题 · 正确率 ${pct}%</div>
+      <div class="qe-stats">
+        <div class="qe-stat"><b style="color:var(--learned)">${qScore.c}</b><span>答对</span></div>
+        <div class="qe-stat"><b style="color:var(--c-common)">${qScore.w}</b><span>答错</span></div>
+        <div class="qe-stat"><b style="color:var(--ink-3)">${qScore.sk}</b><span>跳过</span></div>
+      </div>
+      <div class="qe-btns">
+        <button class="btn-restart" onclick="startQuizWithCat(qCurrentCat)">🔄 再练一次</button>
+        <button class="btn-back"    onclick="showQuizSelect()">换个单元</button>
+        <button class="btn-back"    onclick="closeQuiz()" style="opacity:.55">返回列表</button>
+      </div>
+    </div>`;
+  document.getElementById('qpbar').style.width='100%';
+}
+</script>
+</body>
+</html>
